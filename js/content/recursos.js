@@ -2,7 +2,7 @@
 (function () {
   const { box, table, ul, ol, a } = CA.H;
 
-  CA.routeOrder = ['historia', 'redes', 'linux', 'python', 'servidores', 'firewall', 'ciberseguridad', 'infraestructura', 'arquitectura', 'devops', 'osint', 'iot', 'blockchain', 'darkweb', 'cuantica', 'ia'];
+  CA.routeOrder = ['bases', 'historia', 'redes', 'linux', 'python', 'servidores', 'firewall', 'ciberseguridad', 'infraestructura', 'arquitectura', 'devops', 'osint', 'iot', 'blockchain', 'darkweb', 'cuantica', 'ia'];
 
   CA.routeIntro = `<p class="lead">Una curva larga pero ordenada: cada fase recorre todas las secciones en su nivel, para que los conceptos se crucen (las redes explican el firewall, el firewall protege los servidores Linux, los servidores corren en la nube que DevOps automatiza…). Marca cada lección como leída y vuelve aquí para ver tu avance.</p>
     ${table(['Fase', 'Duración orientativa (5–8 h/semana)', 'Al terminar podrás…'], [

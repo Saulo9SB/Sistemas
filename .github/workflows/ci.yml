@@ -1,0 +1,19 @@
+name: Comprobar contenido
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Pruebas de contenido y enlaces
+        run: node tests/check.mjs
+      - name: Sintaxis de los laboratorios de Python
+        run: python3 -m py_compile labs/python/*.py

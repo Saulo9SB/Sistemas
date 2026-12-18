@@ -4,7 +4,7 @@
   CA.section({
     id: 'linux', icon: '🐧', title: 'Linux: comandos, administración y hardening', short: 'Linux', group: 'Fundamentos', color: '#fbbf24',
     desc: 'El sistema operativo de internet. Navegación, permisos, procesos, systemd, redes, Bash, registros, forense básico, hardening y retos en una terminal simulada.',
-    labs: ['terminal'],
+    labs: ['terminal', 'chmod', 'regex'],
     intro: box('reto', 'Practica mientras lees', `<p>Abre la ${CA.H.x('lab/terminal', 'terminal Linux simulada')} en otra pestaña: tiene un sistema de archivos con pistas escondidas y 20 retos que se corrigen solos. Para practicar con un Linux real en Windows: <code>wsl --install</code> en PowerShell como administrador instala Ubuntu.</p>`),
     lessons: [
       {

@@ -4,7 +4,7 @@
   CA.section({
     id: 'ciberseguridad', icon: '🛡️', title: 'Ciberseguridad: ataque, defensa y oficio', short: 'Ciberseguridad', group: 'Seguridad', color: '#22c55e',
     desc: 'Fundamentos, contraseñas y MFA, ingeniería social, malware, cómo operan los atacantes (Kill Chain y MITRE ATT&CK), herramientas del oficio, vulnerabilidades, SOC, respuesta a incidentes, pentesting y criptografía.',
-    labs: ['cripto', 'logs'],
+    labs: ['cripto', 'logs', 'phishing', 'regex'],
     lessons: [
       {
         id: 'cs-fund', lvl: 1, t: 'Fundamentos: tríada CIA, riesgo y vocabulario',

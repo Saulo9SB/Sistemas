@@ -79,7 +79,7 @@
     ['Isolation Forest', 'Algoritmo no supervisado que detecta anomalías aislándolas con árboles aleatorios.', 'ia'],
     ['JWT', 'Token firmado en formato JSON usado para autenticación en APIs.', 'arquitectura'],
     ['Kerberos', 'Protocolo de autenticación por tickets usado en Active Directory.', 'servidores'],
-    ['Kernel', 'Núcleo del sistema operativo que controla el hardware.', 'linux'],
+    ['Kernel', 'Núcleo del sistema operativo: reparte la CPU entre procesos, administra la memoria, los archivos y los dispositivos. Los programas le piden todo mediante llamadas al sistema.', 'bases'],
     ['KEV', 'Catálogo de CISA de vulnerabilidades explotadas activamente.', 'ciberseguridad'],
     ['Kill Chain', 'Modelo de las fases de un ataque, de reconocimiento a acciones sobre objetivos.', 'ciberseguridad'],
     ['Kubernetes', 'Orquestador de contenedores.', 'devops'],

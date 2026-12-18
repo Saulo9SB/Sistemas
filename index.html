@@ -9,11 +9,14 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
   <meta property="og:title" content="CiberAtlas · Enciclopedia de Tecnología y Ciberseguridad">
-  <meta property="og:description" content="De lo básico a experto: historia, redes, Linux, servidores, firewall, IoT, blockchain, OSINT, IA y laboratorios. Gratis y sin instalar nada.">
+  <meta property="og:description" content="Libro interactivo de básico a experto: bases, redes, Linux, servidores, firewall, IoT, blockchain, OSINT, IA, con diagramas, glosario con tooltips y laboratorios. Gratis y sin instalar nada.">
+  <meta property="og:url" content="https://saulo9sb.github.io/Sistemas/">
+  <link rel="canonical" href="https://saulo9sb.github.io/Sistemas/">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <script>try { var t = localStorage.getItem('catlas-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
   <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"CiberAtlas: enciclopedia de tecnología y ciberseguridad","description":"Libro interactivo en español de básico a experto: bases de la computación, redes, Linux, Python, servidores, firewall, infraestructura, arquitectura, DevSecOps, ciberseguridad, OSINT, red oscura, IoT, blockchain, cuántica e IA, con diagramas, glosario y laboratorios.","inLanguage":"es","isAccessibleForFree":true,"url":"https://saulo9sb.github.io/Sistemas/","provider":{"@type":"Organization","name":"CiberAtlas"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT80H"}}</script>
 </head>
 <body>
   <a class="skip-link" href="#view">Saltar al contenido</a>
@@ -37,14 +40,18 @@
           <span class="level-num" id="levelNum">0%</span>
           <span class="level-bar"><i id="levelBar" style="width:0%"></i></span>
         </a>
+        <button class="icon-btn" id="prefBtn" aria-label="Preferencias de lectura" aria-expanded="false" aria-controls="prefPanel" title="Preferencias de lectura">Aa</button>
+        <div class="pref-panel" id="prefPanel" hidden></div>
         <button class="icon-btn" id="themeBtn" aria-label="Cambiar tema claro/oscuro" title="Tema claro/oscuro">◐</button>
       </header>
       <main id="view" class="content" tabindex="-1"></main>
+      <footer class="site-foot" id="siteFoot"></footer>
     </div>
   </div>
 
   <script src="js/core.js"></script>
   <!-- Contenido: una enciclopedia por sección -->
+  <script src="js/content/bases.js"></script>
   <script src="js/content/historia.js"></script>
   <script src="js/content/redes.js"></script>
   <script src="js/content/linux.js"></script>
@@ -64,6 +71,11 @@
   <script src="js/content/incidentes.js"></script>
   <script src="js/content/glosario.js"></script>
   <script src="js/content/recursos.js"></script>
+  <script src="js/content/meta.js"></script>
+  <script src="js/content/guia1.js"></script>
+  <script src="js/content/guia2.js"></script>
+  <script src="js/content/diagramas.js"></script>
+  <script src="js/content/novedades.js"></script>
   <!-- Laboratorios ejecutables en el navegador -->
   <script src="js/labs/terminal.js"></script>
   <script src="js/labs/subredes.js"></script>
@@ -73,6 +85,10 @@
   <script src="js/labs/logs.js"></script>
   <script src="js/labs/headers.js"></script>
   <script src="js/labs/puertos.js"></script>
+  <script src="js/labs/bases.js"></script>
+  <script src="js/labs/chmod.js"></script>
+  <script src="js/labs/phishing.js"></script>
+  <script src="js/labs/regex.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

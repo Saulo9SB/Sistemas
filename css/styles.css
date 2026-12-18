@@ -19,7 +19,7 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.68; font-size: 16px; -webkit-font-smoothing: antialiased; }
+body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.68; font-size: calc(16px * var(--fs, 1)); -webkit-font-smoothing: antialiased; }
 body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(800px 500px at 90% -10%, rgba(34, 197, 94, 0.10), transparent 60%), radial-gradient(700px 500px at -10% 110%, rgba(34, 211, 238, 0.08), transparent 60%); }
 a { color: var(--accent-2); text-decoration: none; }
@@ -101,12 +101,12 @@ kbd { font-family: var(--mono); font-size: .82em; border: 1px solid var(--border
 .lesson-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .lesson-list a { display: flex; gap: 12px; align-items: center; padding: 10px 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; color: var(--text); }
 .lesson-list a:hover { border-color: var(--accent-2); text-decoration: none; }
-.lesson-list .ln { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--panel-2); font-size: .8rem; font-weight: 700; color: var(--muted); }
+.lesson-list .ln { min-width: 34px; height: 28px; padding: 0 6px; flex: none; display: grid; place-items: center; border-radius: 99px; background: var(--panel-2); font-size: .8rem; font-weight: 700; color: var(--muted); }
 .lesson-list .lt { flex: 1; }
 .lesson-list li.done .ln { background: var(--accent); color: #04110a; }
 .chk { color: var(--accent); }
 .lesson header h1 { margin-top: 6px; }
-.lesson .tags { display: flex; gap: 6px; align-items: center; }
+.lesson .tags { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .lesson ul, .lesson ol { padding-left: 1.4em; }
 .lesson li { margin: .25em 0; }
 .lesson-actions { margin: 24px 0 8px; }
@@ -249,3 +249,130 @@ textarea.input { width: 100%; font-family: var(--mono); font-size: .82rem; min-h
   .term { height: 360px; font-size: .8rem; }
 }
 @media print { .sidebar, .topbar, .pager, .lesson-actions, .quiz { display: none; } .app { display: block; } body { background: #fff; color: #000; } }
+
+/* =========================================================
+   Edición 2: libro, figuras, tooltips, estudio y preferencias
+   ========================================================= */
+html.wide .content { max-width: 1320px; }
+html.focus .app { grid-template-columns: 1fr; }
+html.focus .sidebar, html.focus .menu-btn { display: none; }
+html.focus .content { margin: 0 auto; }
+.nav a .nt { display: flex; flex-direction: column; line-height: 1.2; }
+.nav a .nt small { font-size: .64rem; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.lesson-list .lt small { display: block; color: var(--muted); font-size: .8rem; line-height: 1.35; margin-top: 2px; }
+.chips button.chip { font: inherit; cursor: pointer; }
+mark { background: color-mix(in srgb, var(--amber) 35%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
+
+/* Figuras SVG */
+.fig { margin: 22px 0; padding: 16px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }
+.fig-svg { display: block; width: 100%; height: auto; max-height: 520px; margin: 0 auto; font-family: var(--sans); font-size: 13px; }
+.fig figcaption, .diagram figcaption { margin-top: 10px; font-size: .88rem; color: var(--muted); text-align: center; }
+.fig.scroll-x { overflow-x: auto; } .fig.scroll-x .fig-svg { min-width: 760px; max-height: none; }
+.fig-svg text { fill: var(--text); }
+.fig-svg text.muted { fill: var(--muted); } .fig-svg text.small { font-size: 11.5px; } .fig-svg text.big { font-size: 14.5px; font-weight: 700; }
+.fig-svg text.lbl { font-size: 11px; fill: var(--muted); } .fig-svg text.mono { font-family: var(--mono); font-size: 11px; } .fig-svg text.bad { fill: var(--red); }
+.fig-svg .bx rect, .fig-svg .bx circle { fill: var(--panel-2); stroke: var(--border); stroke-width: 1.5; }
+.fig-svg .bx.a rect, .fig-svg .bx.a circle { fill: color-mix(in srgb, var(--accent) 16%, var(--panel)); stroke: var(--accent); }
+.fig-svg .bx.c rect, .fig-svg .bx.c circle { fill: color-mix(in srgb, var(--accent-2) 14%, var(--panel)); stroke: var(--accent-2); }
+.fig-svg .bx.y rect, .fig-svg .bx.y circle { fill: color-mix(in srgb, var(--amber) 14%, var(--panel)); stroke: var(--amber); }
+.fig-svg .bx.r rect, .fig-svg .bx.r circle { fill: color-mix(in srgb, var(--red) 14%, var(--panel)); stroke: var(--red); }
+.fig-svg .bx.v rect, .fig-svg .bx.v circle { fill: color-mix(in srgb, var(--violet) 16%, var(--panel)); stroke: var(--violet); }
+.fig-svg .bx.dash rect { fill: transparent; stroke-dasharray: 6 5; stroke: var(--muted); }
+.fig-svg .bx.note rect { stroke-dasharray: 4 3; }
+.fig-svg .ar line, .fig-svg .pth { stroke: var(--muted); stroke-width: 1.6; fill: none; }
+.fig-svg .ar.soft line, .fig-svg .pth.soft { stroke-dasharray: 5 4; }
+.fig-svg .ar.a line { stroke: var(--accent); } .fig-svg .ar.c line { stroke: var(--accent-2); } .fig-svg .ar.y line { stroke: var(--amber); } .fig-svg .ar.r line { stroke: var(--red); } .fig-svg .ar.v line { stroke: var(--violet); }
+.fig-svg .mk { fill: var(--muted); }
+.fig-svg .life { stroke: var(--border); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.fig-svg .bus { stroke: var(--accent-2); stroke-width: 4; } .fig-svg .bus.thin { stroke-width: 2; }
+.fig-svg .cut { stroke: var(--red); stroke-width: 2; stroke-dasharray: 3 4; }
+.fig-svg .tunnel { fill: color-mix(in srgb, var(--accent) 18%, transparent); stroke: var(--accent); stroke-width: 1.5; }
+.fig-svg .tri { fill: none; stroke: var(--border); stroke-width: 2; }
+.fig-svg .ice { stroke: var(--border); stroke-width: 1.5; } .fig-svg .ice.a { fill: color-mix(in srgb, var(--accent) 22%, var(--panel)); } .fig-svg .ice.c { fill: color-mix(in srgb, var(--accent-2) 16%, var(--panel)); } .fig-svg .ice.r { fill: color-mix(in srgb, var(--red) 18%, var(--panel)); }
+.fig-svg .water { stroke: var(--accent-2); stroke-width: 2; stroke-dasharray: 10 6; }
+.fig-svg .dep { stroke: var(--accent-2); opacity: .55; }
+.fig-svg a:hover rect { stroke-width: 3; }
+
+/* Recuadros de lectura */
+.callout.simple { border-left-color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 7%, var(--panel)); }
+.callout.analogia { border-left-color: var(--violet); background: color-mix(in srgb, var(--violet) 8%, var(--panel)); }
+.callout.resumen { border-left-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--panel)); }
+.callout.prereq { border-left-color: var(--amber); }
+.callout.resumen ul { margin: 6px 0 0; }
+.toc { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; margin: 16px 0; font-size: .92rem; }
+.toc ol { margin: 6px 0 0; padding-left: 1.3em; columns: 2 280px; column-gap: 24px; }
+.toc li.fig { list-style: '🖼 '; color: var(--muted); }
+.anchor { opacity: 0; margin-left: 6px; font-size: .85em; color: var(--muted); }
+h3:hover .anchor, .anchor:focus { opacity: 1; }
+.notes { margin: 20px 0; } .notes summary { cursor: pointer; font-weight: 600; } .notes textarea { margin-top: 8px; min-height: 110px; font-family: var(--sans); font-size: .95rem; }
+.fuentes li { margin: 4px 0; }
+
+/* Tooltips */
+.gl { border-bottom: 1.5px dotted var(--accent-2); cursor: help; }
+.gl:focus-visible { outline: 2px solid var(--accent-2); border-radius: 3px; }
+#tip { position: absolute; z-index: 200; background: var(--panel); color: var(--text); border: 1px solid var(--accent-2); border-radius: 10px; padding: 10px 12px; box-shadow: var(--shadow); font-size: .88rem; line-height: 1.5; display: grid; gap: 4px; }
+#tip b { color: var(--accent-2); } #tip a { font-size: .8rem; }
+.linkfake { color: var(--accent-2); text-decoration: underline; cursor: help; }
+
+/* Índice del libro */
+.toc-book { list-style: none; padding: 0; display: grid; gap: 14px; }
+.toc-book > li > a.toc-ch { display: flex; gap: 12px; align-items: center; font-weight: 700; font-size: 1.08rem; color: var(--text); padding: 10px 12px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; }
+.toc-book > li > a.toc-ch .muted { margin-left: auto; font-weight: 400; }
+.toc-book ol { list-style: none; padding: 4px 0 0 16px; margin: 0; }
+.toc-book ol a { display: flex; gap: 10px; align-items: center; padding: 5px 8px; color: var(--text); border-radius: 8px; font-size: .94rem; }
+.toc-book ol a:hover { background: var(--panel-2); text-decoration: none; }
+.toc-book ol a > span:nth-child(2) { flex: 1; }
+.toc-book .toc-n { font-family: var(--mono); color: var(--muted); min-width: 38px; }
+.toc-book li.done > a .toc-n { color: var(--accent); }
+
+/* Glosario A–Z */
+.az { display: flex; flex-wrap: wrap; gap: 4px; margin: 12px 0; position: sticky; top: 64px; background: var(--bg); padding: 6px 0; z-index: 5; }
+.az a { min-width: 30px; text-align: center; padding: 2px 6px; border: 1px solid var(--border); border-radius: 6px; font-weight: 700; font-size: .85rem; }
+.g-item { scroll-margin-top: 120px; }
+.flash-hl { animation: flashhl 2s ease-out; border-radius: 8px; }
+@keyframes flashhl { from { background: color-mix(in srgb, var(--amber) 30%, transparent); } to { background: transparent; } }
+
+/* Estudio */
+.flash { display: grid; gap: 12px; place-items: center; width: 100%; min-height: 220px; margin: 18px 0; padding: 28px; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; color: var(--text); font: inherit; cursor: pointer; text-align: center; }
+.flash .ft { font-size: 1.7rem; font-weight: 800; } .flash .fb { font-size: 1.05rem; max-width: 640px; }
+.badges { display: flex; flex-wrap: wrap; gap: 10px; }
+.badge-card { display: grid; place-items: center; gap: 2px; padding: 12px 16px; min-width: 140px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; text-align: center; }
+.badge-card span { font-size: 2rem; } .badge-card small { color: var(--muted); }
+.quiz h3 { margin-top: 0; }
+.mail { border-left: 4px solid var(--accent-2); }
+
+/* Preferencias, barra de lectura, arriba, pie */
+.pref-panel { position: absolute; right: 12px; top: 58px; z-index: 60; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; box-shadow: var(--shadow); display: grid; gap: 10px; min-width: 250px; }
+.topbar { position: relative; }
+#readbar { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--grad); z-index: 120; transition: width .1s linear; }
+#toTop { position: fixed; right: 18px; bottom: 18px; z-index: 40; box-shadow: var(--shadow); }
+.site-foot { padding: 18px 40px 40px; color: var(--muted); font-size: .82rem; border-top: 1px solid var(--border); max-width: 1040px; }
+dialog#keysDlg { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 14px; max-width: 520px; width: 92vw; }
+dialog#keysDlg::backdrop { background: rgba(0, 0, 0, .55); }
+.search-results a.act { background: var(--panel-2); outline: 2px solid var(--accent-2); outline-offset: -2px; }
+.mnav { display: none; }
+.print-bar { display: flex; gap: 10px; margin-bottom: 16px; }
+
+@media (max-width: 900px) {
+  .mnav { display: flex; position: fixed; left: 50%; transform: translateX(-50%); bottom: 12px; z-index: 45; gap: 18px; align-items: center; background: var(--panel); border: 1px solid var(--border); border-radius: 99px; padding: 6px 16px; box-shadow: var(--shadow); font-family: var(--mono); font-size: .9rem; }
+  .mnav a { font-size: 1.3rem; padding: 0 8px; }
+  #toTop { bottom: 70px; }
+  .site-foot { padding: 18px 16px 80px; }
+  .toc ol { columns: 1; }
+  .az { top: 56px; }
+  .pref-panel { right: 8px; left: 8px; }
+}
+@media (max-width: 640px) {
+  .fig { overflow-x: auto; padding: 12px 10px; -webkit-overflow-scrolling: touch; }
+  .fig .fig-svg { min-width: 580px; max-height: none; }
+  .fig figcaption { position: sticky; left: 0; max-width: calc(100vw - 56px); }
+  .fig:has(.fig-svg)::after { content: '⇆ Desliza para ver toda la figura'; display: block; text-align: center; font-size: .75rem; color: var(--muted); margin-top: 4px; position: sticky; left: 0; max-width: calc(100vw - 56px); }
+  .sec-head { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media print {
+  #readbar, #toTop, .mnav, .no-print, .site-foot, #tip, .notes, .lesson-actions, .toc { display: none !important; }
+  .content { max-width: none; padding: 0; } .fig, .callout, .tbl-wrap, .code { break-inside: avoid; }
+  .book-lesson { break-before: page; } .fig-svg text { fill: #000; }
+  a { color: #000; text-decoration: underline; }
+}
