@@ -70,6 +70,7 @@
       <a href="#/marcadores"><span class="ico">🔖</span>Marcadores y notas</a>
       <div class="nav-section">Consultar</div>
       <a href="#/linea"><span class="ico">📰</span>Hackeos e hitos<span class="badge">${CA.incidents.length}</span></a>
+      <a href="#/papers"><span class="ico">📄</span>Papers clave<span class="badge">${(CA.papers || []).length}</span></a>
       <a href="#/glosario"><span class="ico">📚</span>Glosario<span class="badge">${CA.glossary.length}</span></a>
       <a href="#/recursos"><span class="ico">🔗</span>Recursos y certificaciones</a>
       <a href="#/progreso"><span class="ico">📈</span>Mi progreso</a>
@@ -105,7 +106,7 @@
         <p class="eyebrow">Enciclopedia de tecnología · enfoque en ciberseguridad · edición ${CA.version || '1.0'}</p>
         <h1>Aprende cómo funciona <span class="grad-text">la tecnología</span>, cómo se ataca y cómo se defiende</h1>
         <p class="lead">Un libro interactivo de ${ORDER.length} capítulos y ${L.length} lecciones, de <b>básico</b> a <b>experto</b>, con ${allLessons().reduce((a, l) => a + (lessonHTML(l).match(/<figure/g) || []).length, 0)} figuras y diagramas, ${CA.glossary.length} términos explicados al pasar el cursor, ${Object.keys(CA.labs).length} laboratorios y ${CA.incidents.length} incidentes reales contados de forma informativa.</p>
-        <div class="hero-actions">${next ? `<a class="btn primary" href="#/l/${next.id}">▶ Continuar: ${esc(next.t)}</a>` : `<a class="btn primary" href="#/l/${L[0].id}">▶ Empezar por el capítulo 1</a>`}<a class="btn" href="#/indice">📖 Índice del libro</a><a class="btn" href="#/ruta">🗺️ Ruta</a><a class="btn" href="#/lab/terminal">🐧 Terminal con retos</a></div>
+        <div class="hero-actions">${next ? `<a class="btn primary" href="#/l/${next.id}">▶ Continuar: ${esc(next.t)}</a>` : `<a class="btn primary" href="#/l/${L[0].id}">▶ Empezar por el capítulo 1</a>`}<a class="btn" href="#/indice">📖 Índice del libro</a><a class="btn" href="#/ruta">🗺️ Ruta</a><a class="btn" href="#/papers">📄 Papers clave</a><a class="btn" href="#/lab/terminal">🐧 Terminal con retos</a></div>
         ${st ? `<p class="small muted">🔥 Racha: ${st} día${st > 1 ? 's' : ''} seguidos estudiando.</p>` : ''}
       </section>
       ${H.box('info', 'Cómo leer este libro', `<p>Empieza por el <a href="#/s/bases">capítulo 1</a> si eres nuevo, o salta al capítulo que necesites: cada uno indica sus <b>requisitos previos</b>. Las etiquetas ${levelTag(1)} ${levelTag(2)} ${levelTag(3)} marcan el nivel (pasa el cursor sobre ellas). Las palabras <span class="gl demo" tabindex="0" data-tip="Así se ven los términos del glosario: pasa el cursor, tócalos o enfócalos con Tab para leer su definición.">subrayadas con puntos</span> tienen definición. Los recuadros <b>🔀 Cruce</b> conectan capítulos; <b>🎯 Ataque</b> explica <i>qué</i> hace un atacante y por qué funciona, nunca un paso a paso; <b>🛡️ Defensa</b> dice cómo se detiene. Pulsa <kbd>?</kbd> para ver los atajos de teclado.</p>`)}
@@ -139,6 +140,7 @@
       <div class="chips" role="group" aria-label="Filtrar por nivel"><button class="chip on" data-f="0">Todas</button>${[1, 2, 3].filter((n) => by(n).length).map((n) => `<button class="chip" data-f="${n}">${LVL[n][0]} (${by(n).length})</button>`).join('')}</div>
       ${[1, 2, 3].filter((n) => by(n).length).map((n) => `<div class="lvl-block" data-l="${n}"><h2>${levelTag(n)} Nivel ${LVL[n][0].toLowerCase()}</h2><ol class="lesson-list">${by(n).map((l) => `<li class="${P.read[l.id] ? 'done' : ''}"><a href="#/l/${l.id}"><span class="ln">${lnum(l)}</span><span class="lt">${esc(l.t)}${CA.guide[l.id] ? `<small>${esc(CA.guide[l.id].s.slice(0, 120))}${CA.guide[l.id].s.length > 120 ? '…' : ''}</small>` : ''}</span>${eraTag(l.era)}<span class="muted small">${lessonMin(l)} min</span>${P.read[l.id] ? '<span class="chk">✔</span>' : ''}</a></li>`).join('')}</ol></div>`).join('')}
       ${s.labs ? `<h2>🧪 Laboratorios de este capítulo</h2><div class="cards">${s.labs.map((k) => CA.labs[k]).filter(Boolean).map(labCard).join('')}</div>` : ''}
+      ${papersOf(s.id).length ? `<h2>📄 Papers fundamentales de este capítulo</h2><p class="small muted">Los documentos originales donde nacieron las ideas de este capítulo. Ver la <a href="#/papers">biblioteca completa</a>.</p><ul class="paper-mini">${papersOf(s.id).map((x) => `<li><span class="py">${x.y}</span><a href="#/papers?p=${x.id}">${esc(x.es)}</a> <span class="muted small">· ${esc(x.a.split(',')[0].split(' (')[0])}</span></li>`).join('')}</ul>` : ''}
       ${m.resumen ? `<div class="callout resumen"><b>📌 Resumen del capítulo</b>${H.ul(m.resumen)}</div>` : ''}
       ${m.fuentes ? `<h2>📚 Fuentes y lecturas recomendadas</h2><ul class="fuentes">${m.fuentes.map(([n, u]) => `<li>${H.a(u, esc(n))}</li>`).join('')}</ul>` : ''}
       ${chapterPager(s)}`;
@@ -355,6 +357,35 @@
     if (io) $$('.used', el).forEach((s) => io.observe(s));
   }
 
+  const papersOf = (sec) => (CA.papers || []).filter((x) => x.sec === sec).sort((a, b) => a.y - b.y);
+  const PAPER_LVL = { 1: ['Lectura accesible', 'b', 'Se entiende sin formación especializada: ideal para empezar.'], 2: ['Lectura técnica', 'i', 'Requiere bases del capítulo relacionado; las fórmulas se pueden saltar.'], 3: ['Muy técnico', 'e', 'Matemática o ingeniería avanzada: lee el resumen, la introducción y las figuras.'] };
+  function pagePapers(el, params) {
+    const all = (CA.papers || []).slice().sort((a, b) => a.y - b.y);
+    const cats = [...new Set(all.map((x) => x.cat))];
+    const sel = params.get('cat') || '', focus = params.get('p') || '';
+    el.innerHTML = `<h1>📄 Papers que cambiaron la tecnología</h1>
+      <p class="lead">${all.length} documentos originales, de Turing (1936) a hoy: qué propone cada uno en palabras simples, por qué importa y dónde leerlo.</p>
+      ${CA.papersIntro || ''}
+      <input class="input" id="pf" type="search" placeholder="Buscar: Bitcoin, Transformer, Diffie, Tor…" aria-label="Buscar papers" style="width:100%">
+      <div class="chips" aria-label="Filtrar por categoría"><button class="chip ${sel ? '' : 'on'}" data-c="">Todos (${all.length})</button>${cats.map((c) => `<button class="chip ${c === sel ? 'on' : ''}" data-c="${esc(c)}">${esc(c)} (${all.filter((x) => x.cat === c).length})</button>`).join('')}</div>
+      <div class="chips" aria-label="Filtrar por dificultad"><button class="chip on" data-n="0">Cualquier nivel</button>${[1, 2, 3].map((n) => `<button class="chip" data-n="${n}" data-tip="${esc(PAPER_LVL[n][2])}">${PAPER_LVL[n][0]}</button>`).join('')}</div>
+      <p class="small muted" id="pcount"></p>
+      <div class="papers">${all.map((x) => { const s = findSection(x.sec), l = x.l && findLesson(x.l); return `<article class="paper" id="pp-${x.id}" data-c="${esc(x.cat)}" data-n="${x.n}" data-k="${esc(norm(x.t + ' ' + x.es + ' ' + x.a + ' ' + x.cat + ' ' + x.y + ' ' + strip(x.res)))}">
+        <div class="paper-y">${x.y}</div>
+        <div class="paper-b"><h3>${esc(x.es)}</h3><p class="paper-orig"><i>${esc(x.t)}</i></p><p class="paper-a">${esc(x.a)}</p>
+          <div class="tags"><span class="lvl lvl-${PAPER_LVL[x.n][1]}" data-tip="${esc(PAPER_LVL[x.n][2])}">${PAPER_LVL[x.n][0]}</span><span class="era">${esc(x.cat)}</span></div>
+          <p><b>Qué propone.</b> ${x.res}</p><p><b>Por qué importa.</b> ${x.imp}</p>
+          <p class="paper-links"><a class="btn small primary" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Leer el paper ↗</a>${s ? `<a class="btn small" href="#/s/${s.id}">${s.icon} Cap. ${chap(s)}</a>` : ''}${l ? `<a class="btn small" href="#/l/${l.id}">Lección ${lnum(l)}</a>` : ''}</p></div></article>`; }).join('')}</div>
+      ${H.box('info', 'Sobre los enlaces', '<p>Cada enlace lleva a la fuente original, a su DOI (identificador permanente de publicaciones) o a arXiv. Algunos editores piden suscripción; en ese caso busca el título exacto en Google Scholar, donde suele aparecer una versión gratuita de los autores. Los resúmenes de esta página son explicaciones propias, no traducciones del texto original.</p>')}`;
+    let cat = sel, lv = '0';
+    const apply = () => { const q = norm($('#pf').value.trim()); let n = 0; $$('.paper', el).forEach((p) => { const ok = (!cat || p.dataset.c === cat) && (lv === '0' || p.dataset.n === lv) && (!q || q.split(/\s+/).every((w) => p.dataset.k.includes(w))); p.hidden = !ok; if (ok) n++; }); $('#pcount').textContent = `${n} de ${all.length} papers`; };
+    $$('[data-c]', el).forEach((b) => (b.onclick = () => { cat = b.dataset.c; $$('[data-c]', el).forEach((x) => x.classList.toggle('on', x === b)); apply(); }));
+    $$('[data-n]', el).forEach((b) => (b.onclick = () => { lv = b.dataset.n; $$('[data-n]', el).forEach((x) => x.classList.toggle('on', x === b)); apply(); }));
+    $('#pf').oninput = apply; apply();
+    linkGlossary($('.papers', el), 120);
+    if (focus) { const t = document.getElementById('pp-' + focus); if (t) setTimeout(() => { t.scrollIntoView({ block: 'start' }); t.classList.add('flash-hl'); }, 0); }
+  }
+
   function pageResources(el) {
     el.innerHTML = `<h1>🔗 Recursos, plataformas y certificaciones</h1><p class="lead">Enlaces reales y vigentes para seguir aprendiendo y practicar legalmente.</p>
       ${CA.resourcesIntro || ''}
@@ -409,6 +440,7 @@
       ...allLessons().map((l) => ({ t: `${lnum(l)} ${l.t}`, sub: `${l.s.icon} ${l.s.title} · ${LVL[l.lvl][0]}`, href: '#/l/' + l.id, k: norm(l.t), body: norm(strip(l.html) + ' ' + ((CA.guide[l.id] || {}).s || '')) })),
       ...Object.values(CA.labs).map((l) => ({ t: l.title, sub: '🧪 Laboratorio', href: '#/lab/' + l.id, k: norm(l.title), body: norm(l.desc) })),
       ...CA.incidents.map((x) => ({ t: `${x.t} (${x.y})`, sub: '📰 Incidente · ' + x.cat, href: '#/linea?cat=' + encodeURIComponent(x.cat), k: norm(x.t), body: norm(strip(x.html)) })),
+      ...(CA.papers || []).map((x) => ({ t: `${x.es} (${x.y})`, sub: '📄 Paper · ' + x.a.split(',')[0], href: '#/papers?p=' + x.id, k: norm(x.t + ' ' + x.es), body: norm(x.a + ' ' + strip(x.res + ' ' + x.imp)) })),
       ...CA.glossary.map(([t, d]) => ({ t, sub: '📚 Glosario', href: '#/glosario?q=' + encodeURIComponent(t), k: norm(t), body: norm(strip(d)) })),
     ];
   }
@@ -508,7 +540,7 @@
   function route() {
     const h = location.hash.replace(/^#\/?/, ''); const [path, qs] = h.split('?');
     const parts = path.split('/').filter(Boolean), params = new URLSearchParams(qs || ''), el = $('#view');
-    const pages = { '': pageHome, indice: pageIndex, s: (e) => pageSection(e, parts[1]), l: (e) => pageLesson(e, parts[1]), imprimir: (e) => pagePrint(e, parts[1]), examen: (e) => pageExam(e, parts[1]), repaso: pageReview, tarjetas: pageCards, marcadores: pageMarks, novedades: pageNews, labs: pageLabs, lab: (e) => pageLab(e, parts[1]), linea: (e) => pageTimeline(e, params), glosario: (e) => pageGlossary(e, params), recursos: pageResources, ruta: pageRoute, progreso: pageProgress };
+    const pages = { '': pageHome, indice: pageIndex, s: (e) => pageSection(e, parts[1]), l: (e) => pageLesson(e, parts[1]), imprimir: (e) => pagePrint(e, parts[1]), examen: (e) => pageExam(e, parts[1]), repaso: pageReview, tarjetas: pageCards, marcadores: pageMarks, novedades: pageNews, labs: pageLabs, lab: (e) => pageLab(e, parts[1]), linea: (e) => pageTimeline(e, params), glosario: (e) => pageGlossary(e, params), recursos: pageResources, papers: (e) => pagePapers(e, params), ruta: pageRoute, progreso: pageProgress };
     (pages[parts[0] || ''] || notFound)(el);
     document.documentElement.classList.toggle('printing', parts[0] === 'imprimir');
     markNav(); setSidebar(false);

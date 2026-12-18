@@ -353,6 +353,20 @@ dialog#keysDlg::backdrop { background: rgba(0, 0, 0, .55); }
 .mnav { display: none; }
 .print-bar { display: flex; gap: 10px; margin-bottom: 16px; }
 
+/* Papers */
+.papers { display: grid; gap: 14px; margin-top: 10px; }
+.paper { display: grid; grid-template-columns: 74px 1fr; gap: 16px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; scroll-margin-top: 80px; }
+.paper-y { font-family: var(--mono); font-weight: 800; font-size: 1.15rem; color: var(--accent); }
+.paper h3 { margin: 0 0 2px; }
+.paper-orig { margin: 0; color: var(--muted); font-size: .9rem; }
+.paper-a { margin: 2px 0 8px; font-size: .86rem; color: var(--muted); }
+.paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+.paper-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.paper-mini { list-style: none; padding: 0; display: grid; gap: 6px; }
+.paper-mini li { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.paper-mini .py { font-family: var(--mono); color: var(--accent); min-width: 44px; }
+@media (max-width: 640px) { .paper { grid-template-columns: 1fr; gap: 4px; padding: 14px; } }
+
 @media (max-width: 900px) {
   .mnav { display: flex; position: fixed; left: 50%; transform: translateX(-50%); bottom: 12px; z-index: 45; gap: 18px; align-items: center; background: var(--panel); border: 1px solid var(--border); border-radius: 99px; padding: 6px 16px; box-shadow: var(--shadow); font-family: var(--mono); font-size: .9rem; }
   .mnav a { font-size: 1.3rem; padding: 0 8px; }

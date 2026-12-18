@@ -1,9 +1,18 @@
 /* Novedades: registro de cambios y las 50 mejoras de la edición 2 */
 (function () {
-  CA.version = '2.0';
+  CA.version = '2.1';
   CA.updated = '2026-12-18';
   CA.repo = 'https://github.com/Saulo9SB/Sistemas';
   CA.changelog = [
+    { v: '2.1', fecha: '2026-12-18', titulo: 'Biblioteca de papers fundamentales', grupos: [
+      ['📄 Papers', [
+        'Página nueva "Papers clave": los documentos originales de la tecnología, de Turing (1936) a hoy, incluidos el white paper de Bitcoin de Satoshi Nakamoto y "Attention Is All You Need", el paper del Transformer de Google.',
+        'Cada paper con resumen en palabras simples, por qué importa, autores, año, nivel de lectura y enlace a la fuente original, su DOI o arXiv.',
+        'Filtros por categoría (fundamentos, redes, criptografía, seguridad, sistemas distribuidos, blockchain, IA, cuántica, privacidad) y por dificultad, y búsqueda.',
+        'Guía "Cómo leer un paper" con el método de las tres pasadas.',
+        'Cada capítulo enlaza sus papers fundamentales, y el buscador general los incluye.',
+      ]],
+    ] },
     { v: '2.0', fecha: '2026-12-18', titulo: 'Edición tipo libro: 50 mejoras', grupos: [
       ['📖 Lectura tipo libro', [
         'Capítulos y lecciones numerados como un libro (Capítulo 4 · Lección 4.2).',

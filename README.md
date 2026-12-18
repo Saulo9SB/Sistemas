@@ -17,6 +17,7 @@ Enciclopedia web en español, organizada como un **libro interactivo**, gratuita
 - Cada lección abre con **"En palabras simples"**, cierra con **"Ideas clave"** y una pregunta; cada capítulo tiene objetivos, requisitos previos, una analogía, resumen y fuentes primarias (RFC, NIST, OWASP, MITRE…).
 - **~70 figuras y diagramas** (SVG que se adaptan al tema claro u oscuro), numerados con su pie de figura.
 - **Glosario de 181 términos** que aparecen como *tooltips* sobre el texto (ratón, teclado o toque), con navegación A–Z.
+- **Biblioteca de 94 papers fundamentales**, de Turing (1936) al white paper de Bitcoin y *Attention Is All You Need* (el Transformer de Google): resumen en palabras simples, por qué importa, nivel de lectura y enlace verificado a la fuente, su DOI o arXiv.
 - **Línea de tiempo** con 51 hackeos e incidentes explicados de forma informativa: qué pasó, por qué fue posible, consecuencias y lección. Sin instrucciones de ataque.
 - **Estudio activo:** examen por capítulo, repaso de preguntas falladas, tarjetas de memoria con repetición espaciada, notas, marcadores, insignias y racha de estudio.
 - **Lectura cómoda:** índice del libro, versión imprimible por capítulo, tabla "En esta lección", tiempo de lectura, barra de progreso, tamaño de letra, modo enfoque y atajos de teclado (`?`).

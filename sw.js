@@ -1,5 +1,5 @@
 /* Service worker: funciona sin conexión tras la primera visita */
-const CACHE = 'ciberatlas-v2';
+const CACHE = 'ciberatlas-v3';
 const ASSETS = [
   './', 'index.html', '404.html', 'css/styles.css', 'icon.svg', 'manifest.webmanifest',
   'js/core.js',
@@ -27,6 +27,7 @@ const ASSETS = [
   'js/content/guia1.js',
   'js/content/guia2.js',
   'js/content/diagramas.js',
+  'js/content/papers.js',
   'js/content/novedades.js',
   'js/labs/terminal.js',
   'js/labs/subredes.js',
@@ -48,5 +49,5 @@ self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) =
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then((r) => { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); return r; }).catch(() => caches.match(e.request).then((r) => r || caches.match('index.html'))));
+  e.respondWith(fetch(e.request, { cache: 'no-cache' }).then((r) => { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); return r; }).catch(() => caches.match(e.request).then((r) => r || caches.match('index.html'))));
 });

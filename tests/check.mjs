@@ -71,6 +71,18 @@ for (const [t, d, s] of CA.glossary) {
   if (s && !secIds.includes(s)) err(`glosario ${t}: sección inexistente ${s}`);
 }
 
+// 5b) Papers
+const pids = new Set();
+for (const x of CA.papers || []) {
+  if (pids.has(x.id)) err(`paper duplicado ${x.id}`); pids.add(x.id);
+  for (const k of ['t', 'es', 'a', 'cat', 'sec', 'url', 'res', 'imp']) if (!x[k]) err(`paper ${x.id}: falta ${k}`);
+  if (!secIds.includes(x.sec)) err(`paper ${x.id}: sección inexistente ${x.sec}`);
+  if (x.l && !lessons.has(x.l)) err(`paper ${x.id}: lección inexistente ${x.l}`);
+  if (![1, 2, 3].includes(x.n)) err(`paper ${x.id}: dificultad inválida`);
+  if (!/^https?:\/\/[^\s"']+$/.test(x.url)) err(`paper ${x.id}: URL inválida`);
+  if (!(x.y >= 1800 && x.y <= 2026)) err(`paper ${x.id}: año inválido`);
+}
+
 // 6) Service worker: debe cachear todos los scripts
 const sw = fs.readFileSync('sw.js', 'utf8');
 for (const s of scripts) if (!sw.includes(`'${s}'`)) err(`sw.js no cachea ${s}`);
@@ -79,7 +91,7 @@ for (const s of scripts) if (!sw.includes(`'${s}'`)) err(`sw.js no cachea ${s}`)
 for (const s of [...scripts, 'index.html', 'README.md']) { const t = fs.readFileSync(s, 'utf8'); for (const m of t.matchAll(/[\w.+-]+@(gmail|hotmail|outlook|yahoo)\.com/gi)) err(`${s}: posible correo personal ${m[0]}`); }
 
 const nL = lessons.size, nF = Object.values(CA.figures).reduce((a, f) => a + f.length, 0);
-console.log(`Secciones: ${secIds.length} · Lecciones: ${nL} · Figuras: ${nF} · Glosario: ${CA.glossary.length} · Incidentes: ${CA.incidents.length} · Labs: ${Object.keys(CA.labs).length}`);
+console.log(`Secciones: ${secIds.length} · Lecciones: ${nL} · Figuras: ${nF} · Glosario: ${CA.glossary.length} · Incidentes: ${CA.incidents.length} · Labs: ${Object.keys(CA.labs).length} · Papers: ${(CA.papers || []).length}`);
 warns.forEach((w) => console.log('aviso:', w));
 if (errors.length) { errors.forEach((e) => console.error('ERROR:', e)); console.error(`${errors.length} errores`); process.exit(1); }
 console.log('✔ Todas las comprobaciones pasaron');
