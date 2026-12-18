@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CiberAtlas · Enciclopedia de Tecnología y Ciberseguridad</title>
+  <meta name="description" content="Enciclopedia en español de tecnología con enfoque en ciberseguridad: historia, redes, Linux, servidores, firewall, infraestructura, arquitectura, DevSecOps, IoT, blockchain, OSINT, Python, red oscura, cuántica e IA. Con laboratorios ejecutables.">
+  <meta name="theme-color" content="#070b10">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="CiberAtlas · Enciclopedia de Tecnología y Ciberseguridad">
+  <meta property="og:description" content="De lo básico a experto: historia, redes, Linux, servidores, firewall, IoT, blockchain, OSINT, IA y laboratorios. Gratis y sin instalar nada.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script>try { var t = localStorage.getItem('catlas-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">Saltar al contenido</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#/">
+        <svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M20 3 L35 9 V20 C35 29 28 35 20 37 C12 35 5 29 5 20 V9 Z" fill="none" stroke="url(#lg)" stroke-width="2.4"/><text x="20" y="25" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#22d3ee">&gt;_</text></svg>
+        <div>CiberAtlas<small>ENCICLOPEDIA TEC · ES</small></div>
+      </a>
+      <nav class="nav" id="nav" aria-label="Secciones"></nav>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="search">
+          <input id="searchInput" type="text" role="searchbox" aria-label="Buscar en la enciclopedia" placeholder="Buscar: nmap, subred, Stuxnet, systemd, Tor… (atajo: /)" autocomplete="off">
+          <div class="search-results" id="searchResults"></div>
+        </div>
+        <a class="level-chip" id="levelChip" href="#/progreso" title="Mi progreso">
+          <span class="level-num" id="levelNum">0%</span>
+          <span class="level-bar"><i id="levelBar" style="width:0%"></i></span>
+        </a>
+        <button class="icon-btn" id="themeBtn" aria-label="Cambiar tema claro/oscuro" title="Tema claro/oscuro">◐</button>
+      </header>
+      <main id="view" class="content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <script src="js/core.js"></script>
+  <!-- Contenido: una enciclopedia por sección -->
+  <script src="js/content/historia.js"></script>
+  <script src="js/content/redes.js"></script>
+  <script src="js/content/linux.js"></script>
+  <script src="js/content/servidores.js"></script>
+  <script src="js/content/firewall.js"></script>
+  <script src="js/content/infraestructura.js"></script>
+  <script src="js/content/arquitectura.js"></script>
+  <script src="js/content/devops.js"></script>
+  <script src="js/content/ciberseguridad.js"></script>
+  <script src="js/content/iot.js"></script>
+  <script src="js/content/blockchain.js"></script>
+  <script src="js/content/osint.js"></script>
+  <script src="js/content/python.js"></script>
+  <script src="js/content/darkweb.js"></script>
+  <script src="js/content/cuantica.js"></script>
+  <script src="js/content/ia.js"></script>
+  <script src="js/content/incidentes.js"></script>
+  <script src="js/content/glosario.js"></script>
+  <script src="js/content/recursos.js"></script>
+  <!-- Laboratorios ejecutables en el navegador -->
+  <script src="js/labs/terminal.js"></script>
+  <script src="js/labs/subredes.js"></script>
+  <script src="js/labs/firewall.js"></script>
+  <script src="js/labs/blockchain.js"></script>
+  <script src="js/labs/cripto.js"></script>
+  <script src="js/labs/logs.js"></script>
+  <script src="js/labs/headers.js"></script>
+  <script src="js/labs/puertos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Salidas de los laboratorios
+honeypot.jsonl
+linea_base.json
+*.pcap
+*.pcapng
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Configuración local
+.claude/

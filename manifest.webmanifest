@@ -1,0 +1,12 @@
+{
+  "name": "CiberAtlas · Enciclopedia de Tecnología y Ciberseguridad",
+  "short_name": "CiberAtlas",
+  "description": "De lo básico a experto: historia, redes, Linux, servidores, firewall, IoT, blockchain, OSINT, IA y laboratorios.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070b10",
+  "theme_color": "#070b10",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
